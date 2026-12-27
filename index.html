@@ -618,7 +618,7 @@ function renderDrop(){
         <span class="spacer"></span>
         ${!canDel?'':conf?`<span class="meta">Remove this item?</span><button class="btn small" data-ddel="${id}">Remove</button><button class="btn small ghost" data-cancel>Keep</button>`:`<button class="btn small ghost" data-ask="d:${id}">Remove</button>`}
       </div>
-      ${ropen?`<div class="replybox"><div class="quick">${ITEM_QUICK.map(q=>`<button class="qchip" data-q="${id}">${esc(q)}</button>`).join('')}</div><div class="row"><input id="reply-${id}" aria-label="Note on ${esc(a.Item)}" autocomplete="off"><button class="btn small primary" data-rsend="${id}">Post</button></div></div>`:''}
+      ${ropen?`<div class="replybox">${isPM()?`<div class="quick">${ITEM_QUICK.map(q=>`<button class="qchip" data-q="${id}">${esc(q)}</button>`).join('')}</div>`:''}<div class="row"><input id="reply-${id}" aria-label="Note on ${esc(a.Item)}" autocomplete="off"><button class="btn small primary" data-rsend="${id}">Post</button></div></div>`:''}
     </div>`;
   }).join('') : `<div class="empty">Nothing on this list yet. Add the first item above.</div>`;
   if (keep && $('reply-'+keep.id)) { const el=$('reply-'+keep.id); el.value=keep.v; if (keep.f) el.focus(); }
